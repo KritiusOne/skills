@@ -10,8 +10,13 @@ Opciones:
     --area AREA                                (default: Development)
     --tags "tag1,tag2"                         (default: vacío)
 
-Genera tasks/<YYYYMMDDHHmm>-<slug>.md desde templates/task.md, con el
-frontmatter completo (incluido `created` ISO). Imprime la ruta creada.
+Genera tasks/<YYYYMMDDHHmm>-<slug>.md con el frontmatter completo (incluido
+`created` ISO). Imprime la ruta creada.
+
+Template: si existe templates/task.md en el vault se usa ese; si no, el default
+embebido acá abajo. Crear templates/task.md es la forma de personalizar el
+formato de las tasks de este vault.
+
 Sin dependencias externas: solo stdlib. No requiere Obsidian abierto.
 """
 import argparse
@@ -27,6 +32,32 @@ ESTADOS = ("TODO", "IN_PROGRESS", "BLOCKED", "WAITING", "DONE")
 VAULT_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = VAULT_ROOT / "templates" / "task.md"
 TASKS_DIR = VAULT_ROOT / "tasks"
+
+DEFAULT_TEMPLATE = """---
+title: "{{title}}"
+created: {{created}}
+prioridad: {{prioridad}}   # P1 | P2 | P3
+estado: {{estado}}         # TODO | IN_PROGRESS | BLOCKED | WAITING | DONE
+area: {{area}}             # Development | DevOps | Legal | RRHH | TI | Ventas | Admin
+tags: [{{tags}}]
+---
+# {{title}}
+
+## Descripción
+<!-- Qué pasa / qué se pide, en una o dos frases. -->
+
+## Detalles
+<!-- Contexto, pasos para reproducir, alcance. -->
+
+## Notas de investigación
+<!-- Causa raíz (verificada en código), hipótesis, hallazgos. -->
+
+## Subtareas
+<!-- - [Título](./<timestamp>-slug.md) — relación / motivo -->
+
+## Relacionadas
+<!-- - [Título](./<timestamp>-slug.md) -->
+"""
 
 
 def slugify(text: str) -> str:
@@ -48,6 +79,13 @@ def parse_args(argv):
     return p.parse_args(argv)
 
 
+def load_template() -> str:
+    """Template del vault si existe; si no, el default embebido."""
+    if TEMPLATE.exists():
+        return TEMPLATE.read_text(encoding="utf-8")
+    return DEFAULT_TEMPLATE
+
+
 def render(template: str, **fields) -> str:
     out = template
     for key, value in fields.items():
@@ -57,9 +95,6 @@ def render(template: str, **fields) -> str:
 
 def main(argv):
     args = parse_args(argv)
-
-    if not TEMPLATE.exists():
-        sys.exit(f"ERROR: no existe el template {TEMPLATE}")
 
     slug = slugify(args.title)
     if not slug:
@@ -77,7 +112,7 @@ def main(argv):
         sys.exit(f"ERROR: ya existe {dest}")
 
     content = render(
-        TEMPLATE.read_text(encoding="utf-8"),
+        load_template(),
         title=args.title,
         created=created,
         prioridad=args.prioridad,
