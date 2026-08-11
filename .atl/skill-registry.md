@@ -12,7 +12,7 @@ This repo authors and distributes Agent Skills — the skills below live in `ski
 |-------|---------|----------------|
 | `obsidian-vault` | Creating/naming/organizing notes or tasks in an Obsidian vault (plain-markdown), task/knowledge frontmatter, template overrides, `[[wiki]]`/`./relative.md` links, bootstrapping vault scripts. NOT for Obsidian plugin dev, Dataview/Templater, Local REST API plugin, `obsidian://` URIs, or a live-open vault. | `Bash(python:*)` |
 | `psql-cli` | Running `psql` non-interactively (Bash/CI/scripts), inspecting Postgres schema, scripting SQL. NOT for interactive REPL, GUI clients, ORMs, non-Postgres DBs. | `Bash(psql:*)` |
-| `pr-lifecycle` | Opening, sizing, splitting, describing, un-drafting, merging or cleaning up a GitHub PR; deciding where to cut work into PRs; CI red or reviewer comments. Cut by logical unit (`references/partition.md`), ~2000-line ceiling as a smell not a gate, every PR independent into `dev`. NOT for issue creation/approval gates, label taxonomies, branch naming, commit conventions, or stacked/chained-PR mechanics. | `Bash(gh:*)`, `Bash(git:*)` |
+| `pr-lifecycle` | Starting a feature/module/multi-file change (cut decided before code); opening, sizing, splitting, describing, un-drafting, merging or cleaning up a GitHub PR; CI red or reviewer comments. Cut by logical unit (`references/partition.md`), ~2000-line ceiling as a smell not a gate, every PR independent into `dev`. NOT for issue creation/approval gates, label taxonomies, branch naming, commit conventions, or stacked/chained-PR mechanics. | `Bash(gh:*)`, `Bash(git:*)` |
 
 ## Conventions (compact rules)
 

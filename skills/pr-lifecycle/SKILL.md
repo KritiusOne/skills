@@ -5,9 +5,10 @@ description: >
   deciding where to cut the work, sizing, title and description, draft vs ready, reviewers,
   the protocol when CI goes red, responding to review feedback, merging into `dev`, and
   post-merge cleanup.
-  Trigger: When opening, sizing, splitting, describing, un-drafting, merging, or cleaning up a
-  GitHub pull request, when deciding how to slice a change into PRs, or when a PR's checks fail
-  or a reviewer leaves comments.
+  Trigger: When starting a feature, module, refactor or any multi-file change that will become
+  one or more pull requests — the cut is decided before code is written, not at PR time; and
+  when opening, sizing, splitting, describing, un-drafting, merging, or cleaning up a GitHub
+  pull request, or when a PR's checks fail or a reviewer leaves comments.
   NOT for creating issues or issue-first approval gates, project-specific label taxonomies,
   branch naming rules, commit message conventions, or stacked/chained PR mechanics (tracker
   branches, rebase chains) — every PR here merges independently into `dev`.
@@ -20,7 +21,8 @@ metadata:
 
 ## When to Use
 
-- Deciding how to slice a change into pull requests → see `references/partition.md`.
+- **Starting** a feature, module, refactor or any multi-file change — decide the cut here,
+  before writing code. See `references/partition.md`.
 - Opening a PR, writing its title and description, or moving it out of draft.
 - A PR's checks went red, or a reviewer left comments.
 - Merging into `dev` and cleaning up afterwards.
