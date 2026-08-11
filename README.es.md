@@ -24,6 +24,7 @@ skills/<nombre>/
 |-------|----------|---------------|-------|
 | `psql-cli` | Dirigir al agente a usar el CLI de PostgreSQL (`psql`) de forma segura y no-interactiva: nunca abrir el REPL (cuelga), `ON_ERROR_STOP=1`, `PGPASSWORD` en vez de `-W`, output parseable, inspección de schema | Cuando el agente necesita correr `psql`, consultar Postgres desde la terminal, inspeccionar schema o scriptear SQL | @KritiusOne |
 | `obsidian-vault` | Gestionar notas en un vault de Obsidian (carpeta de markdown plano): estructura fija (`knowledge/`, `tasks/`, `templates/`), naming de tasks `<YYYYMMDDHHmm>-<slug>.md`, frontmatter canónico, links `[[wiki]]`/`./relative.md`, y un helper `new_task.py` solo-stdlib — sin plugins, 100% offline | Cuando creás, nombrás u organizás notas/tasks en un vault de Obsidian, escribís frontmatter de task/knowledge, conectás links o bootstrapeás el template/script de un vault | @KritiusOne |
+| `pr-lifecycle` | Llevar un PR de GitHub por todo su ciclo de vida con `gh`: dónde cortar el trabajo en PRs (unidades lógicas, nunca conteo de líneas), título y descripción, draft vs ready, reviewers, protocolo de CI en rojo, respuesta al feedback, squash-merge a `dev`, cleanup — cada PR independiente, sin cadenas encadenadas | Cuando abrís, dimensionás, partís, describís, sacás de draft, mergeás o limpiás un pull request, o cuando el CI falla o un reviewer comenta | @KritiusOne |
 
 ## Instalación de una skill en tu agente
 
